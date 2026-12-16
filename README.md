@@ -49,7 +49,7 @@ git config --list
 
 Elle affiche donc mon prénom, nom et mon adresse mail.
 
-![image.png](image%201.png)
+![image.png](images/image%201.png)
 
 ## 1.3. Création du répertoire et initialisation du dépôt
 
@@ -66,13 +66,13 @@ git init
 git branch -M main
 ```
 
-![image.png](image%202.png)
+![image.png](images/image%202.png)
 
 ## 1.4. Intégration des fichiers initiaux et premier commit
 
 Pour intégrer les fichiers du moodle j’ai installé “vsftpd” sur ma machine virtuelle, autorisé la connexion ssh en root. Et j’ai ensuite utilisé FileZilla sur ma machine physique pour me connecter à ma machine virtuelle. J’ai deposé les fichiers téléchargés sur ma machine physique dans le dossier “siosisr” de ma machine virtuelle. 
 
-![image.png](image%203.png)
+![image.png](images/image%203.png)
 
 Je crée ensuite le fichier de documentation `README.md`. Pour enregistrer ces fichiers dans l'historique, deux étapes sont nécessaires :   
 
@@ -94,7 +94,7 @@ Vérification de l'historique :
 git log
 ```
 
-![image.png](image%204.png)
+![image.png](images/image%204.png)
 
 ## 1.5. Gestion des exclusions avec `.gitignore`
 
@@ -108,9 +108,9 @@ git add .gitignore
 git commit -m "Ajout du fichier .gitignore pour ignorer les fichiers .log”
 ```
 
-![image.png](image%205.png)
+![image.png](images/image%205.png)
 
-![image.png](image%206.png)
+![image.png](images/image%206.png)
 
 ## 1.6. Test d'exclusion d'un fichier journal (`control.log`)
 
@@ -124,7 +124,7 @@ Pour cela, j’utilise les commandes suivantes:
  git status
 ```
 
-![image.png](image%207.png)
+![image.png](images/image%207.png)
 
 La commande `git status` indique que l'arbre de travail est propre  et ne liste pas `control.log` dans les fichiers non suivis. Le fichier `.gitignore` remplit donc parfaitement son rôle.
 
@@ -141,7 +141,7 @@ git tag
 
 La commande `git tag` liste bien la référence `1.0.0` pointant sur le commit actuel.
 
-![image.png](image%208.png)
+![image.png](images/image%208.png)
 
 ## Partie 2 Lab1 : Création de la branche `feature1` et modification d'`index.html`
 
@@ -157,7 +157,7 @@ git checkout -b feature1
 
 (L'option `-b` permet de créer la branche et de basculer immédiatement dessus en une seule action).
 
-![image.png](image%209.png)
+![image.png](images/image%209.png)
 
 Je peux vérifier avec la commande: 
 
@@ -165,7 +165,7 @@ Je peux vérifier avec la commande:
 git branch
 ```
 
-![image.png](image%2010.png)
+![image.png](images/image%2010.png)
 
  La commande affiche `* feature1` en vert, confirmant que l'espace de travail est désormais positionné sur cette nouvelle branche. 
 
@@ -179,7 +179,7 @@ Pour cela, j’utilise la commande suivante:
 nano index.html
 ```
 
-![image.png](image%2011.png)
+![image.png](images/image%2011.png)
 
 ```jsx
 git add index.html
@@ -208,7 +208,7 @@ git branch -d feature1
 
 Git réalise une fusion dite « Fast-forward » (avance rapide) car aucun changement concurrent n'avait eu lieu sur `main`. La commande `git branch -d` confirme la suppression : `Deleted branch feature1`
 
-![image.png](image%2012.png)
+![image.png](images/image%2012.png)
 
 ## 2.4. Préparation du conflit : modification sur la branche
 
@@ -223,7 +223,7 @@ git add script.sh
 git commit -m "fix5: modification corrective du script"
 ```
 
-![image.png](image%2013.png)
+![image.png](images/image%2013.png)
 
 vérification avec la commande: 
 
@@ -233,7 +233,7 @@ cat script.sh
 
 La commande affiche bien la version issue de la branche “fix5”:
 
-![image.png](image%2014.png)
+![image.png](images/image%2014.png)
 
 ## 2.5. Préparation du conflit : modification concurrente sur `main`
 
@@ -248,7 +248,7 @@ git add script.sh
 git commit -m "main: mise a jour concurrente de script.sh"
 ```
 
-![image.png](image%2015.png)
+![image.png](images/image%2015.png)
 
 ## 2.6. Tentative de fusion et constat du conflit
 
@@ -262,7 +262,7 @@ git merge fix5
 
 constat obtenu: 
 
-![image.png](image%2016.png)
+![image.png](images/image%2016.png)
 
 ## 2.7. Résolution manuelle du conflit et validation
 
@@ -274,11 +274,11 @@ Pour cela j’utilise la commande suivante:
 nano script.sh
 ```
 
-![image.png](image%2017.png)
+![image.png](images/image%2017.png)
 
 Nettoyer le fichier pour ne conserver que la ligne finale validée:
 
-![image.png](image%2018.png)
+![image.png](images/image%2018.png)
 
 Une fois enregistré, je signale la fin du conflit en ajoutant le fichier et en créant le commit de fusion dédié :
 
@@ -290,7 +290,7 @@ git commit -m "Merge branch 'fix5' : resolution du conflit sur script.sh"
 git branch -d fix5
 ```
 
-![image.png](image%2019.png)
+![image.png](images/image%2019.png)
 
 Vérification: 
 
@@ -300,7 +300,7 @@ git status
 
 L'arbre de travail redevient propre (*working tree clean*) et la branche `fix5` est supprimée: 
 
-![image.png](image%2020.png)
+![image.png](images/image%2020.png)
 
 ## Partie 3 Lab2 : Déport distant sur GitHub et authentification SSH
 
@@ -310,7 +310,7 @@ L'arbre de travail redevient propre (*working tree clean*) et la branche `fix5` 
 
 Pour cela, je vais donc (sur ma machine physique) me connecter a mon compte github et ensuite créer un dépot nommé: siosisr. 
 
-![image.png](image%2021.png)
+![image.png](images/image%2021.png)
 
 ## 3.2. Génération d'une paire de clés SSH sur la machine Debian
 
@@ -324,7 +324,7 @@ ssh-keygen -t ed25519 -C "adresse mail"
 
  La commande génère deux fichiers dans `~/.ssh/` : `id_ed25519` (clé privée) et `id_ed25519.pub` (clé publique).
 
-![image.png](image%2022.png)
+![image.png](images/image%2022.png)
 
 ## 3.3. Ajout de la clé publique sur le compte GitHub
 
@@ -338,7 +338,7 @@ Pour cela, j’utilise la commande suivante:
 cat ~/.ssh/id_ed25519.pub
 ```
 
-![image.png](image%2023.png)
+![image.png](images/image%2023.png)
 
 Il faut ensuite copié l'intégralité du texte affiché (commençant par `ssh-ed25519` et finissant par  email).
 
