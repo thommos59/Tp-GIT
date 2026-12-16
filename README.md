@@ -30,7 +30,7 @@ git —version
 
 En l'occurrence la version installée est la: “git version 2.39.2” (donc la version attendue.)
 
-![image.png](image.png)
+![image.png](images/image.png)
 
 ## 1.2. Configuration de l'identité utilisateur
 
